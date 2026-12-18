@@ -15,7 +15,7 @@ class UserManager {
     }
 
     fun login(name: String, password: String): User? {
-        return users.find { it.name == name && it.password == password }
+        return users.find { it.name == name && it.matchesPassword(password) }
     }
 
     fun read(): List<UserResponse> {

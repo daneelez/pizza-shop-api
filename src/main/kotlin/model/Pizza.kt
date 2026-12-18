@@ -9,11 +9,17 @@ import java.util.UUID
 data class Pizza(
     @Serializable(with = UUIDSerializer::class) val id: UUID = UUID.randomUUID(),
     @Serializable(with = UUIDSerializer::class) val owner: UUID,
-    var name: String,
+    private var name: String,
     var base: PizzaBase,
     override var ingredients: MutableList<Ingredient> = mutableListOf(),
     var side: PizzaSideSerializable,
 ) : PricedConst, Ingrediented {
+    fun getName(): String = name
+
+    fun setName(newName: String) {
+        name = newName
+    }
+
     override val price: Double
         get() {
             val ingredientsSum = ingredients.sumOf { it.price }
@@ -88,7 +94,7 @@ data class PizzaSerializable(
     constructor(original: Pizza) : this(
         id = original.id,
         owner = original.owner,
-        name = original.name,
+        name = original.getName(),
         ingredients = original.ingredients,
         base = original.base,
         side = original.side,

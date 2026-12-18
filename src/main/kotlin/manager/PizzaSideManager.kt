@@ -27,7 +27,7 @@ class PizzaSideManager() : BaseManager<PizzaSide, PizzaSideProps, PizzaSideFilte
 
         values.name?.takeIf { it.isNotBlank() }?.let { item.name = it }
         item.ingredients = values.ingredients
-        item.notAllowedList = values.notAllowedList
+        item.setNotAllowedList(values.notAllowedList)
     }
 
     override fun delete(userId: UUID, itemId: UUID) {

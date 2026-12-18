@@ -12,11 +12,15 @@ import java.util.UUID
 data class Order(
     @Serializable(with = UUIDSerializer::class) val id: UUID = UUID.randomUUID(),
     val owner: UserResponse,
-    val owners: MutableList<UserResponse> = mutableListOf(),
-    val pizzas: MutableList<PizzaOrderProps> = mutableListOf(),
+    private val owners: List<UserResponse> = emptyList(),
+    private val pizzas: List<PizzaOrderProps> = emptyList(),
     var description: String = "",
     @Serializable(with = InstantSerializer::class) override var date: Instant = Instant.now(),
 ) : PricedConst, Dated {
+    fun getOwners(): List<UserResponse> = owners
+
+    fun getPizzas(): List<PizzaOrderProps> = pizzas
+
     override val price: Double
         get() = calculatePerUserPrice().values.sum()
 
@@ -139,8 +143,8 @@ data class OrderDeleteRequest(
 data class OrderSerializable(
     @Serializable(with = UUIDSerializer::class) val id: UUID,
     val owner: UserResponse,
-    val owners: MutableList<UserResponse>,
-    val pizzas: MutableList<PizzaOrderProps>,
+    val owners: List<UserResponse>,
+    val pizzas: List<PizzaOrderProps>,
     val description: String = "",
     @Serializable(with = InstantSerializer::class) val date: Instant,
     val price: Double,
@@ -149,8 +153,8 @@ data class OrderSerializable(
     constructor(original: Order) : this(
         id = original.id,
         owner = original.owner,
-        owners = original.owners,
-        pizzas = original.pizzas,
+        owners = original.getOwners(),
+        pizzas = original.getPizzas(),
         description = original.description,
         date = original.date,
         price = original.price,

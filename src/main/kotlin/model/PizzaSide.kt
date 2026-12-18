@@ -12,8 +12,14 @@ data class PizzaSide(
     @Serializable(with = UUIDSerializer::class) val owner: UUID,
     internal var name: String,
     override var ingredients: MutableList<Ingredient> = mutableListOf(),
-    internal var notAllowedList: MutableList<PizzaSerializable> = mutableListOf(),
+    private var notAllowedList: List<PizzaSerializable> = emptyList(),
 ) : PricedConst, Ingrediented {
+    fun getNotAllowedList(): List<PizzaSerializable> = notAllowedList
+
+    fun setNotAllowedList(list: List<PizzaSerializable>) {
+        notAllowedList = list
+    }
+
     override val price: Double
         get() {
             return (ingredients.sumOf { it.price / 2.5 } * 100).roundToInt() / 100.0
@@ -32,7 +38,7 @@ data class PizzaSide(
         owner = owner,
         name = "Базовый",
         ingredients = mutableListOf(),
-        notAllowedList = mutableListOf(),
+        notAllowedList = emptyList(),
     )
 }
 
@@ -90,7 +96,7 @@ data class PizzaSideSerializable(
         owner = original.owner,
         name = original.name,
         ingredients = original.ingredients,
-        notAllowedList = original.notAllowedList,
+        notAllowedList = original.getNotAllowedList(),
         price = original.price
     )
 }

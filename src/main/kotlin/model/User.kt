@@ -9,8 +9,10 @@ import java.util.UUID
 data class User(
     @Serializable(with = UUIDSerializer::class) val id: UUID = UUID.randomUUID(),
     var name: String,
-    var password: String,
-)
+    private var password: String,
+) {
+    fun matchesPassword(rawPassword: String): Boolean = password == rawPassword
+}
 
 @Serializable
 data class LoginRequest(val name: String, val password: String)

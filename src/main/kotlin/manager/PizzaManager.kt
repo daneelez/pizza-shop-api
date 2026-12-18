@@ -27,7 +27,7 @@ class PizzaManager : BaseManager<Pizza, PizzaProps, PizzaSideFilterProps, UUID> 
         val list = userPizzas[userId] ?: return
         val item = list.find { it.id == itemId } ?: return
 
-        values.name?.takeIf { it.isNotBlank() }?.let { item.name = it }
+        values.name?.takeIf { it.isNotBlank() }?.let { item.setName(it) }
         item.ingredients = values.ingredients
         item.base = values.base ?: PizzaBase(userId, item.base.price)
 

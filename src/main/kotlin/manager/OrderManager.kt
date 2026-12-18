@@ -25,7 +25,7 @@ class OrderManager : BaseManager<Order, OrderProps, OrderFilterProps, UserRespon
             date = validatedDate
         )
 
-        order.owners.forEach { owner ->
+        order.getOwners().forEach { owner ->
             userOrders.computeIfAbsent(owner.id) { mutableListOf() }.add(order)
         }
 
